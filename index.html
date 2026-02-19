@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Túnel Onírico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="pantalla-blanca">
+        <button id="btn-cerrar-final">✕</button>
+        <div class="mensaje-alerta-full"><h1 id="texto-typeado"></h1></div>
+    </div>
+
+    <div class="escena">
+        <div id="mundo"></div>
+        <div id="guia-z">
+            <div class="flecha-up"></div>
+            <p>SCROLL & CLICK</p>
+        </div>
+    </div>
+
+    <div id="contenedor-upload">
+        <input type="file" id="upload-input" multiple accept="image/*,video/*" style="display:none">
+        <div id="btn-experimental" onclick="document.getElementById('upload-input').click()">
+            <span>+</span>
+            <div class="aura"></div>
+            <span class="tooltip-boton">Agrega tus recuerdos</span>
+        </div>
+    </div>
+
+    <div id="contenedor-popups"></div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    background-color: #000;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.escena {
+    width: 100vw; height: 100vh;
+    perspective: 700px;
+    display: flex; justify-content: center; align-items: center;
+}
+
+#mundo {
+    position: relative;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    will-change: transform;
+    transform: scale(0.01);
+}
+
+#guia-z {
+    position: fixed;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: rgba(0, 149, 255, 0.4);
+    transition: opacity 1s ease;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.flecha-up {
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 12px solid rgba(0, 149, 255, 0.7);
+    margin: 0 auto;
+    animation: bounceHaciaCentro 2s infinite ease-in-out;
+}
+
+@keyframes bounceHaciaCentro {
+    0%, 100% { transform: translateY(0); opacity: 0.3; }
+    50% { transform: translateY(-10px); opacity: 1; }
+}
+
+#guia-z p {
+    font-size: 8px; letter-spacing: 3px; margin-top: 10px;
+    font-weight: 300; text-transform: uppercase;
+}
+
+.marco {
+    position: absolute;
+    transform-style: preserve-3d;
+    width: 600px; height: 600px;
+    top: -300px; left: -300px;
+}
+
+.cara {
+    position: absolute;
+    width: 600px; height: 600px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    transform-style: preserve-3d;
+}
+
+.celda {
+    border: 0.5px solid rgba(229, 244, 255, 0.088);
+    position: relative;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.celda:active { background: rgba(0, 149, 255, 0.3); }
+
+.video-celda, .img-celda {
+    width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.8;
+}
+
+.frase-onirica {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.2rem; font-weight: 200;
+    white-space: nowrap; text-transform: uppercase;
+    letter-spacing: 5px; filter: blur(1px);
+}
+
+.popup-ventana {
+    position: absolute; width: 320px;
+    background: rgba(0, 0, 0, 0.6); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 99999; border-radius: 12px;
+    overflow: hidden; backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9);
+    pointer-events: auto; transition: transform 0.2s ease;
+}
+
+.popup-header { background: rgba(255, 255, 255, 0.1); display: flex; justify-content: flex-end; padding: 8px; cursor: move; }
+.btn-cerrar { background: rgba(255, 50, 50, 0.8); border: none; color: white; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; }
+
+#contenedor-upload { position: fixed; bottom: 40px; right: 40px; z-index: 999999; }
+#btn-experimental {
+    width: 60px; height: 60px; background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(0, 149, 255, 0.4); border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer; color: white; font-size: 30px; position: relative;
+}
+
+.aura {
+    position: absolute; width: 100%; height: 100%;
+    border-radius: 50%; border: 1px solid #0095ff;
+    animation: pulseAura 2s infinite;
+}
+
+@keyframes pulseAura { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+.tooltip-boton {
+    position: absolute; right: 75px; white-space: nowrap;
+    background: rgba(0, 149, 255, 0.2); color: #0095ff;
+    padding: 8px 15px; border-radius: 20px; font-size: 14px;
+    opacity: 0; pointer-events: none; transition: all 0.3s ease;
+}
+#btn-experimental:hover .tooltip-boton { opacity: 1; }
+
+#pantalla-blanca { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #fff; display: none; justify-content: center; align-items: center; z-index: 1000000; }
+#btn-cerrar-final { position: absolute; top: 30px; right: 30px; background: none; border: none; color: #000; font-size: 2.5rem; opacity: 0; cursor: pointer; }
+#texto-typeado { color: #000; font-family: "Arial Black"; font-size: 8.5vw; text-transform: uppercase; white-space: pre-line; line-height: 0.85; }
+
+.techo { transform: rotateX(-90deg) translateZ(300px); }
+.suelo { transform: rotateX(90deg) translateZ(300px); }
+.izq   { transform: rotateY(-90deg) translateZ(300px); }
+.der   { transform: rotateY(90deg) translateZ(300px); }
